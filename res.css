@@ -1,0 +1,90 @@
+
+@media (max-width: 1100px) {
+  .games-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .navbar { padding: 0 3%; }
+  .nav-links { gap: 14px; }
+  .hero { margin-left: 3%; margin-right: 3%; }
+  .section, .welcome-strip { margin-left: 3%; margin-right: 3%; }
+}
+
+@media (max-width: 820px) {
+  .hamburger { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a, .nav-links button { text-align: left; font-size: 15px; }
+  .hero { padding: 38px 5%; }
+  .hero-art { width: 230px; height: 230px; margin-right: 0; }
+  .hero-game-icon { width: 140px; height: 140px; font-size: 75px; border-radius: 40px; }
+  .orbit-one { width: 220px; height: 220px; }
+  .orbit-two { width: 180px; height: 180px; }
+  .games-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .profile-card { flex-wrap: wrap; }
+  .profile-stats { width: 100%; margin: 10px 0 0; justify-content: space-around; }
+}
+
+@media (max-width: 600px) {
+  .navbar { height: 68px; padding: 0 4%; }
+  .brand-logo { font-size: 20px; }
+  .brand-logo span { font-size: 24px; }
+  .nav-links { top: 68px; }
+  .age-pill { font-size: 10px; padding: 8px 9px; }
+  .nav-actions { gap: 6px; }
+  .icon-btn { width: 36px; height: 36px; border-radius: 11px; font-size: 17px; }
+  .age-box { padding: 25px 15px; border-radius: 25px; }
+  .age-options { grid-template-columns: 1fr; gap: 10px; }
+  .age-card { padding: 15px; display: grid; grid-template-columns: 55px 1fr auto; text-align: left; column-gap: 12px; }
+  .age-emoji { grid-row: span 2; font-size: 38px; margin: 0; }
+  .age-card strong { font-size: 17px; }
+  .age-card small { margin: 2px 0 0; }
+  .age-arrow { grid-column: 3; grid-row: 1 / span 2; }
+  .age-mascot { font-size: 40px; }
+  .age-box h1 { font-size: 25px; }
+  .hero { margin: 15px 4% 0; min-height: 0; padding: 30px 22px; }
+  .hero-art { display: none; }
+  .hero h1 { font-size: 37px; }
+  .hero p { font-size: 13px; }
+  .hero-stats { gap: 23px; }
+  .welcome-strip { margin: 15px 4%; padding: 13px; }
+  .welcome-level { font-size: 10px; }
+  .section { margin: 38px 4%; }
+  .section-heading { align-items: stretch; flex-direction: column; }
+  .games-heading { gap: 15px; }
+  .search-box { width: 100%; }
+  .games-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+  .game-art { height: 115px; }
+  .game-art .art-emoji { font-size: 48px; }
+  .game-info { padding: 11px; }
+  .game-info h3 { font-size: 13px; }
+  .game-info p { font-size: 10px; min-height: 45px; }
+  .game-tags { margin: 8px 0; }
+  .game-tags span { font-size: 8px; }
+  .play-btn { padding: 10px 5px; font-size: 11px; }
+  .category-list { gap: 8px; }
+  .category-chip { padding: 9px 13px; font-size: 10px; }
+  .profile-edit { align-items: stretch; flex-direction: column; }
+  .profile-stats { gap: 8px; }
+  .game-modal, .parent-modal { padding: 17px; border-radius: 19px; }
+  .game-area { min-height: 250px; padding: 12px; }
+  .game-question { font-size: 24px; }
+  .answer-btn { min-width: 60px; min-height: 55px; }
+}
+
+@media (max-width: 360px) {
+  .games-grid { grid-template-columns: 1fr; }
+  .game-art { height: 160px; }
+  .hero h1 { font-size: 32px; }
+  .age-pill { display: none; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+}

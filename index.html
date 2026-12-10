@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7357ff">
+  <title>PLAYORA — Play. Learn. Explore.</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./res.css">
+</head>
+<body>
+  <div id="ageScreen" class="age-screen">
+    <div class="age-box">
+      <div class="brand-logo"><span>✦</span> PLAYORA</div>
+      <div class="age-mascot">🎮</div>
+      <p class="eyebrow">PLAY · LEARN · EXPLORE</p>
+      <h1>Salom! PLAYORA olamiga xush kelibsan!</h1>
+      <p class="age-question">Necha yoshdasan?</p>
+      <div class="age-options">
+        <button class="age-card little" data-age="3-5">
+          <span class="age-emoji">🧸</span>
+          <strong>3–5 yosh</strong>
+          <small>Kichkintoylar olami</small>
+          <span class="age-arrow">Boshlash →</span>
+        </button>
+        <button class="age-card junior" data-age="6-10">
+          <span class="age-emoji">🚀</span>
+          <strong>6–10 yosh</strong>
+          <small>Sarguzashtlar olami</small>
+          <span class="age-arrow">Boshlash →</span>
+        </button>
+        <button class="age-card teen" data-age="11-16">
+          <span class="age-emoji">🎧</span>
+          <strong>11–16 yosh</strong>
+          <small>Gamerlar olami</small>
+          <span class="age-arrow">Boshlash →</span>
+        </button>
+      </div>
+      <p class="age-note">O‘zingga mos yosh guruhini tanla va o‘yinlarni boshlagin!</p>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <a class="brand-logo" href="#" id="homeLink"><span>✦</span> PLAYORA</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#games">My Games</a>
+      <a href="#categories">Categories</a>
+      <button id="favoritesNav">♡ Favorites</button>
+      <button id="profileNav">👤 Profile</button>
+    </nav>
+    <div class="nav-actions">
+      <span class="age-pill" id="currentAge">Yosh: —</span>
+      <button class="icon-btn" id="changeAge" title="Yoshni o‘zgartirish">↻</button>
+      <button class="icon-btn" id="themeToggle" title="Rejimni almashtirish">☾</button>
+      <button class="icon-btn hamburger" id="hamburger" title="Menyu">☰</button>
+    </div>
+  </header>
+
+  <main id="mainContent" class="hidden">
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="hero-label">✨ SENING O‘YINLAR OLAMING</span>
+        <h1>O‘yna. O‘rgan.<br><span>Yangi olamlarni kashf et!</span></h1>
+        <p>Har kuni yangi sarguzasht, yangi bilim va yangi rekordlar seni kutmoqda.</p>
+        <div class="hero-actions">
+          <a href="#games" class="primary-btn">O‘yinlarni ko‘r <span>→</span></a>
+          <button class="secondary-btn" id="changeAgeHero">Yosh guruhini o‘zgartirish</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="gameCount">40</strong><small>O‘yinlar</small></div>
+          <div><strong id="totalStars">0</strong><small>Yulduzlar</small></div>
+          <div><strong id="playedCount">0</strong><small>O‘ynalgan</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-game-icon">🕹️</div>
+        <span class="float-emoji emoji-one">⭐</span>
+        <span class="float-emoji emoji-two">🚀</span>
+        <span class="float-emoji emoji-three">🎯</span>
+        <span class="float-emoji emoji-four">🪐</span>
+      </div>
+    </section>
+
+    <section class="welcome-strip">
+      <div>
+        <span class="welcome-icon">👋</span>
+        <div><strong id="welcomeTitle">Xush kelibsan!</strong><p id="welcomeText">Senga mos o‘yinlarni tanladik.</p></div>
+      </div>
+      <div class="welcome-level"><span>⭐</span> <strong id="levelText">1-daraja</strong></div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div><span class="eyebrow">O‘ZINGGA YOQQANINI TANLA</span><h2>O‘yin kategoriyalari</h2></div>
+      </div>
+      <div class="category-list" id="categoryList"></div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-heading games-heading">
+        <div><span class="eyebrow">SEN UCHUN TAYYORLANDI</span><h2>O‘yinlar olami</h2><p id="gamesSubtitle">Senga mos o‘yinlarni tanla.</p></div>
+        <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="O‘yin qidirish..."><button id="clearSearch" title="Tozalash">×</button></div>
+      </div>
+      <div class="filter-row">
+        <span id="resultCount">Barcha o‘yinlar</span>
+        <select id="sortSelect" aria-label="Saralash">
+          <option value="default">Tavsiya etilgan</option>
+          <option value="az">A dan Z gacha</option>
+          <option value="za">Z dan A gacha</option>
+        </select>
+      </div>
+      <div class="games-grid" id="gamesGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>🔎</span><h3>O‘yin topilmadi</h3><p>Boshqa nom bilan qidirib ko‘r.</p></div>
+    </section>
+
+    <section class="profile-panel section hidden" id="profilePanel">
+      <div class="section-heading"><div><span class="eyebrow">SENING NATIJALARING</span><h2>O‘yinchi profili</h2></div><button class="text-btn" id="closeProfile">Yopish ×</button></div>
+      <div class="profile-card">
+        <div class="profile-avatar">🧑‍🚀</div>
+        <div><h3 id="profileName">PLAYORA o‘yinchisi</h3><p id="profileAge">Yosh guruhi: —</p></div>
+        <div class="profile-stats"><div><strong id="profileStars">0</strong><small>Yulduz</small></div><div><strong id="profilePlayed">0</strong><small>O‘yin</small></div><div><strong id="profileBest">0</strong><small>Eng yaxshi ball</small></div></div>
+      </div>
+      <div class="profile-edit"><label>Ismingni yoz (ixtiyoriy)<input id="playerNameInput" maxlength="20" placeholder="Isming..."></label><button class="primary-btn" id="saveName">Saqlash</button></div>
+      <h3 class="subheading">Sevimli o‘yinlaring</h3>
+      <div class="games-grid" id="favoriteGrid"></div>
+      <h3 class="subheading">Oxirgi o‘yinlar</h3>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <footer class="footer">
+      <a class="brand-logo" href="#home"><span>✦</span> PLAYORA</a>
+      <p>PLAY. LEARN. EXPLORE.</p>
+      <small>© <span id="yearNow"></span> PLAYORA. Quvnoq va xavfsiz o‘yinlar olami.</small>
+      <button id="parentSettings" class="parent-link">Ota-ona sozlamalari</button>
+    </footer>
+  </main>
+
+  <div class="modal-overlay hidden" id="gameModal">
+    <div class="game-modal">
+      <div class="modal-top">
+        <div><span class="eyebrow" id="gameCategory">O‘YIN</span><h2 id="gameTitle">O‘yin nomi</h2></div>
+        <button class="icon-btn" id="closeGame" aria-label="Yopish">×</button>
+      </div>
+      <div class="game-meta"><span id="gameScore">⭐ 0</span><span id="gameLevel">Level 1</span><button id="gameSound" class="small-btn">🔊 Ovoz</button></div>
+      <div id="gameArea" class="game-area"></div>
+      <div class="game-controls">
+        <button class="secondary-btn" id="restartGame">↻ Qayta boshlash</button>
+        <button class="primary-btn" id="nextLevel">Keyingi bosqich →</button>
+      </div>
+      <p class="game-feedback" id="gameFeedback" aria-live="polite">O‘yinni boshlashga tayyormisan?</p>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="parentModal">
+    <div class="parent-modal">
+      <button class="icon-btn modal-close" id="closeParent">×</button>
+      <span class="eyebrow">OTA-ONA BO‘LIMI</span>
+      <h2>Ota-ona sozlamalari</h2>
+      <p>Yosh guruhini o‘zgartirish uchun ota-ona tasdig‘i kerak.</p>
+      <label>Oddiy misolni yeching: <strong id="parentQuestion"></strong></label>
+      <input id="parentAnswer" type="number" placeholder="Javob">
+      <button class="primary-btn" id="parentConfirm">Tasdiqlash</button>
+      <p id="parentFeedback" class="game-feedback"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
